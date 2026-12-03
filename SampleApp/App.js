@@ -14,6 +14,8 @@ import {
 } from 'react-native';
 import { launchSocureDocV, launchSocureDocVWithPromise } from '@socure-inc/docv-react-native';
 
+// Generate a new transaction token for each run from your backend with the RiskOS Evaluation endpoint,
+// and use the SDK key from RiskOS. See "Generate a transaction token" in README.md.
 const docVTransactionToken = 'your transaction token';
 const yourSocureSdkKey = 'your socure sdk key';
 
