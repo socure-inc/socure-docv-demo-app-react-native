@@ -10,7 +10,7 @@ This repository also contains `SampleApp/`, a runnable React Native demo app tha
 
 ## External Dependencies
 
-The SDK and the sample app depend on the following external services at runtime. None are optional — document verification cannot complete without them.
+The SDK and the sample app depend on the following external services at runtime. Except where a row says otherwise, none are optional: document verification cannot complete without them.
 
 | Dependency | Type | Used for |
 |---|---|---|
@@ -376,7 +376,7 @@ The top-level `id` must be unique for each evaluation, because RiskOS treats a r
 
 >Note: We recommend including as much consumer PII in `data.individual` as possible to return the most accurate results. For the complete server-to-server flow and the full `docv.config` payload for every flow type, see [DocV Integration](https://help.socure.com/riskos/docs/docv-sdk-integration) in the RiskOS documentation.
 
-The following example creates an evaluation that uses the default flow:
+The following example creates an evaluation in production that uses the default flow. Replace `consumer_onboarding` with the name of your RiskOS workflow, send a new `id` with each request, and use the sandbox endpoint with sandbox keys:
 
 ```bash
 curl --location 'https://riskos.socure.com/api/evaluation' \
@@ -592,7 +592,7 @@ curl --request GET \
 --header 'Authorization: Bearer YOUR_API_KEY'
 ```
 
-Both methods return the same result schema. Match the `eval_id` to the evaluation that you stored, then route the consumer on the top-level workflow `decision` (`ACCEPT`, `REJECT`, or `REVIEW`). Do not route on the nested DocV module decision (`documentVerification.decision.value`).
+Both methods return the same evaluation fields, in different places. The GET response returns them at the top level, as the `POST` response does. The webhook wraps them in a `data` object next to `event_type` and `event_id`, as in the example below. Match the `eval_id` to the evaluation that you stored, then route the consumer on the workflow `decision` (`ACCEPT`, `REJECT`, or `REVIEW`): `decision` in the GET response, `data.decision` in the webhook. Do not route on the nested DocV module decision (`documentVerification.decision.value`).
 
 ```json
 {
