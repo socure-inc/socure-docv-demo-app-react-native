@@ -58,7 +58,7 @@ Before getting started, check that your development environment meets the follow
 
 ## Getting started
 
-Before you begin, ensure you have the following:
+Before you begin, complete the following:
 
 - Configure a DocV workflow and decision logic in [RiskOS DocV setup](https://help.socure.com/riskos/docs/docv-riskos-setup). The Evaluation endpoint cannot return a transaction token until DocV is set up in your workflow.
 - Get a valid API key and SDK key from the **API & SDK Keys** page of the **Developer Workbench** in RiskOS ([Sandbox](https://riskos.sandbox.socure.com/developers/key-management), [Production](https://riskos.socure.com/developers/key-management)). Use the API key to authenticate API requests from your backend, and the SDK key to initialize and authenticate the DocV SDK. Keys are specific to an environment. For details, see [Authentication](https://help.socure.com/riskos/docs/integration-guide-authentication).
@@ -376,7 +376,7 @@ The top-level `id` must be unique for each evaluation, because RiskOS treats a r
 
 >Note: We recommend including as much consumer PII in `data.individual` as possible to return the most accurate results. For the complete server-to-server flow and the full `docv.config` payload for every flow type, see [DocV Integration](https://help.socure.com/riskos/docs/docv-sdk-integration) in the RiskOS documentation.
 
-The following example creates an evaluation in production that uses the default flow. Replace `consumer_onboarding` with the name of your RiskOS workflow, send a new `id` with each request, and use the sandbox endpoint with sandbox keys:
+The following example creates an evaluation in production that uses the default flow. Replace `consumer_onboarding` with the name of your RiskOS workflow, and send a new `id` with each request. To test in sandbox, use the sandbox endpoint and sandbox keys.
 
 ```bash
 curl --location 'https://riskos.socure.com/api/evaluation' \
@@ -464,7 +464,7 @@ try {
 
 | Parameter | Type | Description |
 |---|---|---|
-| `docVTransactionToken` | String | The transaction token from the [`/api/evaluation`](https://help.socure.com/riskos/reference/postevaluation) API response. Required to initiate the document verification session. |
+| `docVTransactionToken` | String | The transaction token from the `SocureDocRequest` enrichment of the [`/api/evaluation`](https://help.socure.com/riskos/reference/postevaluation) response. See [Call the Evaluation endpoint](#call-the-evaluation-endpoint). Required to initiate the document verification session. |
 | `publicKey` | String | The unique SDK key from the **API & SDK Keys** page of the **Developer Workbench** in RiskOS ([Sandbox](https://riskos.sandbox.socure.com/developers/key-management), [Production](https://riskos.socure.com/developers/key-management)) used to authenticate the SDK. |
 | `useSocureGov` | Boolean | Set to `true` to use the GovCloud environment. Defaults to `false`. Applicable only to customers provisioned in the SocureGov environment. |
 
@@ -498,7 +498,7 @@ launchSocureDocV(
 
 | Parameter | Type | Description |
 |---|---|---|
-| `docVTransactionToken` | String | The transaction token from the [`/api/evaluation`](https://help.socure.com/riskos/reference/postevaluation) API response. Required to initiate the document verification session. |
+| `docVTransactionToken` | String | The transaction token from the `SocureDocRequest` enrichment of the [`/api/evaluation`](https://help.socure.com/riskos/reference/postevaluation) response. See [Call the Evaluation endpoint](#call-the-evaluation-endpoint). Required to initiate the document verification session. |
 | `publicKey` | String | The unique SDK key from the **API & SDK Keys** page of the **Developer Workbench** in RiskOS ([Sandbox](https://riskos.sandbox.socure.com/developers/key-management), [Production](https://riskos.socure.com/developers/key-management)) used to authenticate the SDK. |
 | `useSocureGov` | Boolean | Set to `true` to use the GovCloud environment. Defaults to `false`. Applicable only to customers provisioned in the SocureGov environment. |
 | `onSuccess` | Function | A callback function invoked when the flow completes successfully. |
@@ -598,7 +598,7 @@ Both methods return the same evaluation fields, in different places. The GET res
 {
   "event_type": "evaluation_completed",
   "event_id": "3b31289c-2d4a-4107-80bc-dda63031d5a0",
-  "event_at": "2025-07-17T01:20:01Z",
+  "event_at": "2026-03-06T14:41:05Z",
   "data": {
     "eval_id": "500c6b88-9f5c-4d62-9422-163a59a343fe",
     "id": "a35404df-f57b-44db-823b-a9f22d5ea3dc",
